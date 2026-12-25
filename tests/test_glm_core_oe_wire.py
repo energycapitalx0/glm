@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """In-repo CORE OE wire tests for glm substrate."""
 from __future__ import annotations
-import json, sys
+import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
+SELF = Path(__file__).resolve()
 
 def test_core_register():
     reg = json.loads((ROOT / "oe/core/CORE-OE-STACKS.json").read_text())
@@ -35,20 +36,26 @@ def test_upstream_untouched_markers():
         assert (ROOT / name).exists(), name
 
 def test_no_secrets():
+    # Forbid PEM private key blocks. Env var *names* are OK.
+    # Skip this test file (contains pattern literals).
     for p in ROOT.rglob("*"):
         if not p.is_file() or ".git" in p.parts:
             continue
-        if p.suffix.lower() in (".png", ".jpg", ".woff", ".woff2"):
+        if p.resolve() == SELF:
+            continue
+        if p.suffix.lower() in (".png", ".jpg", ".woff", ".woff2", ".pyc"):
             continue
         try:
-            t = p.read_text(errors="ignore").lower()
+            text = p.read_text(errors="ignore")
         except Exception:
             continue
-        assert "begin private key" not in t
-        # do not flag env var *names*
-        if "oathbreaker_api_key=" in t and "export" not in t and "read" not in t:
-            # allow docs that only name the env var
-            pass
+        low = text.lower()
+        assert "-----begin private key-----" not in low, p
+        assert "-----begin rsa private key-----" not in low, p
+        assert "-----begin openssh private key-----" not in low, p
+        # live oauth/openai-style tokens assigned as values
+        if re.search(r"(api[_-]?key|token|secret)\s*[:=]\s*['\"]sk-[A-Za-z0-9]", text):
+            raise AssertionError(f"live key material in {p}")
 
 def main():
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
