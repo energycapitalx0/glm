@@ -1,0 +1,144 @@
+{
+  "object": "GLM-REPO-CORE-OE-STACKS",
+  "ts": "2026-12-25T14:36:37Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-GLM-REPO-WIRE-20261225",
+  "substrate_repo": "https://github.com/energycapitalx0/glm",
+  "substrate_local": "/opt/data/github-energycapitalx0/glm",
+  "substrate_role": "glm_model_plane \u2014 GLM-5.3 Abliterated agent-config substrate for ECXIOSX operator LLM seat",
+  "sibling_substrates": [
+    "https://github.com/energycapitalx0/ecxiosx",
+    "https://github.com/energycapitalx0/ecxiosk",
+    "https://github.com/energycapitalx0/ecxi-runbooks"
+  ],
+  "ecxibot_repo_local": "/opt/data/github-energycapitalx0/ECXIBOT",
+  "prior_planes": [
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSX-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSK-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXI-RUNBOOKS-REPO-WIRE-20261225"
+  ],
+  "law": "additive only \u2014 wire into glm estate-bind + oe/core; do not modify configs/ examples/ scripts/verify.mjs README.md LICENSE upstream",
+  "model_plane_note": "glm supplies agent client configs (Claude Code/Codex/OpenCode/Hermes); CORE OE remains estate compose on BIGBRO; no API keys in-repo",
+  "stacks": [
+    {
+      "id": "traefik",
+      "role": "edge_ingress_tls",
+      "tier": "edge",
+      "boot_order": 10,
+      "oe_class": "CORE",
+      "compose_project": "traefik",
+      "workdir": "/docker/traefik",
+      "compose_file": "/docker/traefik/docker-compose.yml",
+      "containers": [
+        "traefik-traefik-1"
+      ],
+      "glm_surface": "edge",
+      "ecxibot_surface": "runtime_edge"
+    },
+    {
+      "id": "authentik-lqhe",
+      "role": "identity_sso",
+      "tier": "auth",
+      "boot_order": 20,
+      "oe_class": "CORE",
+      "compose_project": "authentik-lqhe",
+      "workdir": "/docker/authentik-lqhe",
+      "compose_file": "/docker/authentik-lqhe/docker-compose.yml",
+      "containers": [
+        "authentik-lqhe-postgresql-1",
+        "authentik-lqhe-redis-1",
+        "authentik-lqhe-authentik-worker-1",
+        "authentik-lqhe-authentik-server-1"
+      ],
+      "glm_surface": "identity",
+      "ecxibot_surface": "runtime_identity"
+    },
+    {
+      "id": "globexdata-appstack",
+      "role": "content_cms",
+      "tier": "apps",
+      "boot_order": 30,
+      "oe_class": "CORE",
+      "compose_project": "globexdata-appstack",
+      "workdir": "/srv/globexdata-appstack",
+      "compose_file": "/srv/globexdata-appstack/docker-compose.yml",
+      "containers": [
+        "globexdata-appstack-db-1",
+        "globexdata-appstack-wp-1"
+      ],
+      "glm_surface": "content",
+      "ecxibot_surface": "runtime_content"
+    },
+    {
+      "id": "perplexica-xlet",
+      "role": "research_rag_ui",
+      "tier": "apps",
+      "boot_order": 40,
+      "oe_class": "CORE",
+      "compose_project": "perplexica-xlet",
+      "workdir": "/docker/perplexica-xlet",
+      "compose_file": "/docker/perplexica-xlet/docker-compose.yml",
+      "containers": [
+        "perplexica-xlet-tinyauth-1",
+        "perplexica-xlet-perplexica-1"
+      ],
+      "glm_surface": "research",
+      "ecxibot_surface": "runtime_research"
+    }
+  ],
+  "boot_order": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "all_core_up": true,
+  "live_probe": {
+    "host": "bigbro",
+    "lines": [
+      "traefik-traefik-1 Up 11 hours",
+      "perplexica-xlet-perplexica-1 Up 11 hours",
+      "perplexica-xlet-tinyauth-1 Up 11 hours (healthy)",
+      "globexdata-appstack-wp-1 Up 11 hours",
+      "globexdata-appstack-db-1 Up 11 hours",
+      "authentik-lqhe-authentik-server-1 Up 11 hours (healthy)",
+      "authentik-lqhe-authentik-worker-1 Up 11 hours (healthy)",
+      "authentik-lqhe-postgresql-1 Up 11 hours (healthy)",
+      "authentik-lqhe-redis-1 Up 11 hours (healthy)"
+    ],
+    "running": [
+      "authentik-lqhe-authentik-server-1",
+      "authentik-lqhe-authentik-worker-1",
+      "authentik-lqhe-postgresql-1",
+      "authentik-lqhe-redis-1",
+      "globexdata-appstack-db-1",
+      "globexdata-appstack-wp-1",
+      "perplexica-xlet-perplexica-1",
+      "perplexica-xlet-tinyauth-1",
+      "traefik-traefik-1"
+    ]
+  },
+  "glm_bind": {
+    "paths_untouched": [
+      "README.md",
+      "LICENSE",
+      "configs/claude-code/",
+      "configs/codex/",
+      "configs/opencode/",
+      "examples/",
+      "scripts/verify.mjs",
+      ".github/"
+    ],
+    "additive_paths": [
+      "estate-bind/",
+      "oe/core/",
+      "oe/compose/",
+      "oe/stages/",
+      "scripts/glm-core-oe-*.sh",
+      "scripts/glm-core-oe-verify.py",
+      "tests/test_glm_core_oe_wire.py",
+      "CORE-OE.md"
+    ]
+  },
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

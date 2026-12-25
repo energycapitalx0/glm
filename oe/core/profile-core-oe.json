@@ -1,0 +1,25 @@
+{
+  "name": "ECXIOSX",
+  "version": "20261225-glm-repo-core-oe",
+  "substrate_glm": "https://github.com/energycapitalx0/glm",
+  "substrate_os": "https://github.com/energycapitalx0/ecxiosx",
+  "substrate_kiosk": "https://github.com/energycapitalx0/ecxiosk",
+  "substrate_runbooks": "https://github.com/energycapitalx0/ecxi-runbooks",
+  "core_oe_required": true,
+  "core_oe_stacks": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "live_runtime": true,
+  "draft_only": false,
+  "model_plane": {
+    "base_url_of_record": "https://oathbreaker.ai/v1",
+    "model_of_record": "oathbreaker-glm-5.3",
+    "flash_model": "oathbreaker-glm-5.3-flash",
+    "key_env": "OATHBREAKER_API_KEY",
+    "note": "keys never stored in glm repo or this plane"
+  },
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

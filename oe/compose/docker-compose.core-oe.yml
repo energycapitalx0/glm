@@ -1,0 +1,51 @@
+# ECXIOSX-ECXIBOT-CORE-OE-GLM-REPO-WIRE-20261225 — glm substrate CORE OE external bind
+# generated 2026-12-25T14:36:37Z
+name: glm-repo-core-oe
+x-ecxiosx:
+  substrate_repo: https://github.com/energycapitalx0/glm
+  role: glm_model_core_oe_external_bind
+  stacks:
+    - traefik
+    - authentik-lqhe
+    - globexdata-appstack
+    - perplexica-xlet
+services:
+  glm-core-marker:
+    image: alpine:3.22
+    container_name: glm-repo-core-oe-marker
+    restart: "no"
+    network_mode: host
+    labels:
+      ecxi.oe.core: "true"
+      ecxi.substrate: glm
+      ecxi.series: "ECXIOSX-ECXIBOT-CORE-OE-GLM-REPO-WIRE-20261225"
+    command: ["/bin/sh","-c","echo GLM_REPO_CORE_OE; sleep 1"]
+x-external_compose_projects:
+  traefik:
+    project: traefik
+    workdir: /docker/traefik
+    compose_file: /docker/traefik/docker-compose.yml
+    boot_order: 10
+    role: edge_ingress_tls
+    glm_surface: edge
+  authentik-lqhe:
+    project: authentik-lqhe
+    workdir: /docker/authentik-lqhe
+    compose_file: /docker/authentik-lqhe/docker-compose.yml
+    boot_order: 20
+    role: identity_sso
+    glm_surface: identity
+  globexdata-appstack:
+    project: globexdata-appstack
+    workdir: /srv/globexdata-appstack
+    compose_file: /srv/globexdata-appstack/docker-compose.yml
+    boot_order: 30
+    role: content_cms
+    glm_surface: content
+  perplexica-xlet:
+    project: perplexica-xlet
+    workdir: /docker/perplexica-xlet
+    compose_file: /docker/perplexica-xlet/docker-compose.yml
+    boot_order: 40
+    role: research_rag_ui
+    glm_surface: research

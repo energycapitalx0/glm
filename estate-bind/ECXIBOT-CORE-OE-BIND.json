@@ -1,0 +1,44 @@
+{
+  "object": "ECXIBOT-GLM-REPO-CORE-OE-BIND",
+  "ts": "2026-12-25T14:36:37Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-GLM-REPO-WIRE-20261225",
+  "substrate_repo": "https://github.com/energycapitalx0/glm",
+  "sibling_substrates": [
+    "https://github.com/energycapitalx0/ecxiosx",
+    "https://github.com/energycapitalx0/ecxiosk",
+    "https://github.com/energycapitalx0/ecxi-runbooks"
+  ],
+  "dual_name": "ecxibots//cipherbots",
+  "mo": "THIRE-CONTROLLER-360",
+  "runtime_depends": {
+    "traefik": {
+      "class": "CORE_RUNTIME",
+      "role": "edge_ingress_tls"
+    },
+    "authentik-lqhe": {
+      "class": "CORE_IDENTITY",
+      "role": "identity_sso"
+    },
+    "globexdata-appstack": {
+      "class": "CORE_CONTENT",
+      "role": "content_cms"
+    },
+    "perplexica-xlet": {
+      "class": "CORE_RESEARCH",
+      "role": "research_rag_ui"
+    }
+  },
+  "glm_model_plane": {
+    "repo": "https://github.com/energycapitalx0/glm",
+    "note": "glm provides GLM-5.3 Abliterated agent configs; CORE OE remains estate compose on BIGBRO; ECXIBOT may consume model plane configs without storing keys",
+    "token_canon_note": "workflows = z.ai GLM-5.3-flash (plain id of record) on dualuse seat \u2014 separate from oathbreaker client configs in this repo"
+  },
+  "prior_fm": "PRODUCTIZATION-ECXI-ECXIBOT-CIPHERBOT-FORCE-MULTIPLIER-20261225",
+  "prior_core_wires": [
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSX-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSK-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXI-RUNBOOKS-REPO-WIRE-20261225"
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}
