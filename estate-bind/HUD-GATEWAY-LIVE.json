@@ -1,0 +1,91 @@
+{
+  "object": "ECXIOSX-HUD-GATEWAY-COMMAND",
+  "ts": "2026-12-25T14:58:27Z",
+  "series": "ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+  "code": "LIVE",
+  "status_code": "LIVE",
+  "command": "hud gateway",
+  "commands": [
+    "hud gateway LIVE",
+    "ecxiosx hud gateway",
+    "Go HUD gateway LIVE"
+  ],
+  "routes": {
+    "gateway": "/gateway",
+    "hud": "/hud",
+    "command": "/command",
+    "dualuse": "/dualuse",
+    "a2a": "/a2a",
+    "osint": "/osint",
+    "los": "/los"
+  },
+  "bridges": [
+    {
+      "target": "ecxiosx",
+      "path_prefix": "/opt/ecxiosx",
+      "routes": [
+        "/hud",
+        "/gateway",
+        "/command",
+        "/dualuse",
+        "/a2a",
+        "/osint",
+        "/los"
+      ]
+    },
+    {
+      "target": "ECXI-AI-HUD",
+      "path_prefix": "/opt/ecxi-ai-hud",
+      "routes": [
+        "/hud",
+        "/gateway",
+        "/command",
+        "/a2a"
+      ]
+    },
+    {
+      "target": "ECXIHUDX",
+      "path_prefix": "/opt/ecxihudx",
+      "routes": [
+        "/hudx",
+        "/gateway",
+        "/exec"
+      ]
+    },
+    {
+      "target": "ECXIBOT",
+      "path_prefix": "/opt/ecxibot",
+      "routes": [
+        "/hud",
+        "/gateway",
+        "/collect"
+      ]
+    },
+    {
+      "target": "ecxiosk",
+      "path_prefix": "/opt/ecxiosk",
+      "routes": [
+        "/kiosk",
+        "/gateway",
+        "/command"
+      ]
+    }
+  ],
+  "cap_suppress": true,
+  "dualuse_a2a": true,
+  "los_oe": true,
+  "osint_classes": [
+    "ecxi-osint-intel-intake",
+    "ecxi-osint-tech-dash",
+    "ecxi-osint-bugbounty-ledgers"
+  ],
+  "thire360": {
+    "mo": "THIRE-CONTROLLER-360",
+    "identity": "ECXII == VPS-LONW"
+  },
+  "los_gateway_urls": [
+    "https://cipherbit.ai/gateway/",
+    "https://ecxi.ai/gateway/"
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

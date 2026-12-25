@@ -1,0 +1,219 @@
+{
+  "object": "ECXIOSX-LOS-OPERATING-ENVIRONMENT",
+  "ts": "2026-12-25T14:58:27Z",
+  "series": "ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+  "oe_class": "LOS",
+  "substrate": "ecxiosx",
+  "doc_id": "ECXI-LOS-ENDPOINTS-2026-10-18",
+  "n_endpoints": 26,
+  "command_surfaces": [
+    {
+      "id": "05",
+      "url": "https://cipherbit.ai/command/",
+      "title_canon": "ECXI COMMAND \u2014 Executive Console",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "06",
+      "url": "https://cipherbit.ai/dashboard/",
+      "title_canon": "ECXI COMMAND \u2014 Executive Dashboard",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "07",
+      "url": "https://cipherbit.ai/gateway/",
+      "title_canon": "ECXI Gateway \u2014 give your agents a budget, not a breach",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "17",
+      "url": "https://ecxi.ai/command/",
+      "title_canon": "ECXI COMMAND \u2014 Executive Console",
+      "domain": "ecxi.ai"
+    },
+    {
+      "id": "18",
+      "url": "https://ecxi.ai/dashboard/",
+      "title_canon": "ECXI COMMAND \u2014 Executive Dashboard",
+      "domain": "ecxi.ai"
+    },
+    {
+      "id": "19",
+      "url": "https://ecxi.ai/gateway/",
+      "title_canon": "ECXI Gateway \u2014 give your agents a budget, not a breach",
+      "domain": "ecxi.ai"
+    }
+  ],
+  "osint_bind": [
+    "ecxi-osint-intel-intake",
+    "ecxi-osint-tech-dash",
+    "ecxi-osint-bugbounty-ledgers"
+  ],
+  "dualuse_a2a": true,
+  "cap_suppress": true,
+  "hud_gateway_live": true,
+  "thire360": {
+    "mo": "THIRE-CONTROLLER-360",
+    "identity": "ECXII == VPS-LONW",
+    "period_s": 360
+  },
+  "endpoints": [
+    {
+      "id": "00",
+      "url": "https://cipherbit.ai/bit/",
+      "title_canon": "ECXI Webmaster Manifest \u2014 /bit",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "01",
+      "url": "https://cipherbit.ai/",
+      "title_canon": "Cipherbit | Security observability",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "02",
+      "url": "https://cipherbit.ai/active/ai/",
+      "title_canon": "ACTIVEAI | AI security governance, continuously verified",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "03",
+      "url": "https://cipherbit.ai/active/vuln/",
+      "title_canon": "ACTIVEVULN | AI security, underwritten",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "04",
+      "url": "https://cipherbit.ai/cipherbot/",
+      "title_canon": "Cipher Bot \u2014 Command Your Cyber AI. Powered by $ECXI.",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "05",
+      "url": "https://cipherbit.ai/command/",
+      "title_canon": "ECXI COMMAND \u2014 Executive Console",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "06",
+      "url": "https://cipherbit.ai/dashboard/",
+      "title_canon": "ECXI COMMAND \u2014 Executive Dashboard",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "07",
+      "url": "https://cipherbit.ai/gateway/",
+      "title_canon": "ECXI Gateway \u2014 give your agents a budget, not a breach",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "08",
+      "url": "https://cipherbit.ai/platform/",
+      "title_canon": "Cipherbit Platform \u2014 capabilities \u00d7 command plane",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "09",
+      "url": "https://cipherbit.ai/portal/",
+      "title_canon": "Cipherbit Investor Portal",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "10",
+      "url": "https://cipherbit.ai/pricing/",
+      "title_canon": "ECXI \u2014 Service Catalog & Token-Gated Pricing",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "11",
+      "url": "https://cipherbit.ai/rag/",
+      "title_canon": "ECX RAG \u2014 Session Knowledge Retrieval",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "12",
+      "url": "https://cipherbit.ai/schedule/",
+      "title_canon": "ECXI Scheduling \u2014 book billable time, 15-minute blocks",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "13",
+      "url": "https://cipherbit.ai/shop/",
+      "title_canon": "ECXI Gateway \u2014 Service & Inventory Catalog",
+      "domain": "cipherbit.ai"
+    },
+    {
+      "id": "14",
+      "url": "https://cipherbit.co/",
+      "title_canon": "Cipherbit LP \u2014 AI data-center and energy infrastructure",
+      "domain": "cipherbit.co"
+    },
+    {
+      "id": "15",
+      "url": "https://cipherbit.co/portal/",
+      "title_canon": "Cipherbit Investor Portal",
+      "domain": "cipherbit.co"
+    },
+    {
+      "id": "16",
+      "url": "https://ecxi.ai/",
+      "title_canon": "Cipher Bot \u2014 Command Your Cyber AI. Powered by $ECXI.",
+      "domain": "ecxi.ai"
+    },
+    {
+      "id": "17",
+      "url": "https://ecxi.ai/command/",
+      "title_canon": "ECXI COMMAND \u2014 Executive Console",
+      "domain": "ecxi.ai"
+    },
+    {
+      "id": "18",
+      "url": "https://ecxi.ai/dashboard/",
+      "title_canon": "ECXI COMMAND \u2014 Executive Dashboard",
+      "domain": "ecxi.ai"
+    },
+    {
+      "id": "19",
+      "url": "https://ecxi.ai/gateway/",
+      "title_canon": "ECXI Gateway \u2014 give your agents a budget, not a breach",
+      "domain": "ecxi.ai"
+    },
+    {
+      "id": "20",
+      "url": "https://ecxi.ai/pricing/",
+      "title_canon": "ECXI \u2014 Service Catalog & Token-Gated Pricing",
+      "domain": "ecxi.ai"
+    },
+    {
+      "id": "21",
+      "url": "https://ecxi.ai/rag/",
+      "title_canon": "ECX RAG \u2014 Session Knowledge Retrieval",
+      "domain": "ecxi.ai"
+    },
+    {
+      "id": "22",
+      "url": "https://activeai.ch/",
+      "title_canon": "ACTIVEAI | AI security governance, continuously verified",
+      "domain": "activeai.ch"
+    },
+    {
+      "id": "23",
+      "url": "https://activevuln.ch/",
+      "title_canon": "ACTIVEVULN | AI security, underwritten",
+      "domain": "activevuln.ch"
+    },
+    {
+      "id": "24",
+      "url": "https://activevuln.net/",
+      "title_canon": "ACTIVEVULN | AI security, underwritten",
+      "domain": "activevuln.net"
+    },
+    {
+      "id": "25",
+      "url": "https://audit.activevuln.com/",
+      "title_canon": "ACTIVEVULN | AI security, underwritten",
+      "domain": "audit.activevuln.com"
+    }
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

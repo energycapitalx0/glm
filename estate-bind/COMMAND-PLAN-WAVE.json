@@ -1,0 +1,55 @@
+{
+  "object": "COMMAND-PLAN-DUALUSE-A2A-OSINT-LOS-HUD",
+  "ts": "2026-12-25T14:58:27Z",
+  "series": "ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+  "mo": "THIRE-CONTROLLER-360",
+  "identity": "ECXII == VPS-LONW",
+  "period_s": 360,
+  "cap_suppress": true,
+  "steps": [
+    {
+      "n": 1,
+      "id": "CAP_SUPPRESS",
+      "action": "set CAP_SUPPRESS for observe/A2A automation"
+    },
+    {
+      "n": 2,
+      "id": "A2A_DUALUSE",
+      "action": "wire dualuse_a2a automation cycle (dry-run/live-observe)"
+    },
+    {
+      "n": 3,
+      "id": "OSINT_EXTEND",
+      "action": "extend classes ecxi-osint-intel-intake / tech-dash / bugbounty-ledgers"
+    },
+    {
+      "n": 4,
+      "id": "LOS_OE",
+      "action": "bind ECXIOSX LOS operating environment to endpoints of record"
+    },
+    {
+      "n": 5,
+      "id": "THIRE360",
+      "action": "stamp THIRE-CONTROLLER-360 integrations on all ECXI planes"
+    },
+    {
+      "n": 6,
+      "id": "HUD_GATEWAY_LIVE",
+      "action": "set ecxiosx HUD gateway command code LIVE"
+    },
+    {
+      "n": 7,
+      "id": "SPARSE_LAND",
+      "action": "sparse land PRODUCTIZATION plane to ECXI-Enterprise-2027"
+    }
+  ],
+  "configs": {
+    "cap_suppress": "registers/CAP-SUPPRESS.json",
+    "a2a": "registers/DUALUSE-A2A-AUTOMATION.json",
+    "osint": "registers/OSINT-CLASSES.json",
+    "los_oe": "registers/ECXIOSX-LOS-OE.json",
+    "hud_gateway": "registers/HUD-GATEWAY-LIVE.json",
+    "thire360": "registers/THIRE-360-INTEGRATION.json"
+  },
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

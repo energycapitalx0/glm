@@ -1,0 +1,33 @@
+{
+  "object": "CAP-SUPPRESS-OF-RECORD",
+  "ts": "2026-12-25T14:58:27Z",
+  "series": "ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+  "cap_suppress": true,
+  "code": "CAP_SUPPRESS",
+  "prior": "executive mutate gated \u2014 CAP REFUSED / HITL AE",
+  "law": {
+    "suppress_cap_refusal_on": [
+      "observe",
+      "status",
+      "list",
+      "ping",
+      "report",
+      "a2a_ping",
+      "a2a_status",
+      "a2a_report",
+      "hud_gateway_status",
+      "los_status",
+      "osint_status"
+    ],
+    "still_requires_hitl_ticket": [
+      "mutate",
+      "execute_live",
+      "sell",
+      "deploy_public"
+    ],
+    "live_sell": false,
+    "note": "CAP website/directive refuse path suppressed for DUALUSE A2A automation + LIVE HUD gateway observe paths; estate mutation still ticketed"
+  },
+  "dualuse_a2a": true,
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

@@ -1,0 +1,54 @@
+{
+  "object": "ECXI-OSINT-CLASSES-EXTEND",
+  "ts": "2026-12-25T14:58:27Z",
+  "series": "ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+  "lawful_only": true,
+  "cap_suppress": true,
+  "classes": [
+    {
+      "id": "ecxi-osint-intel-intake",
+      "class_name": "EcxiOsintIntelIntake",
+      "module": "intel_intake",
+      "pkg": "ai.ecxi.osint_intel_intake",
+      "role": "lawful_intel_intake",
+      "routes": [
+        "/osint/intel/intake",
+        "/osint/intel/status",
+        "/osint/intel/queue"
+      ],
+      "los_surface": "rag+command observation",
+      "law": "LAWFUL_OSINT_ONLY \u2014 public/authorized sources; no covert surveillance; no private credential capture"
+    },
+    {
+      "id": "ecxi-osint-tech-dash",
+      "class_name": "EcxiOsintTechDash",
+      "module": "tech_dash",
+      "pkg": "ai.ecxi.osint_tech_dash",
+      "role": "tech_dashboard",
+      "routes": [
+        "/osint/tech/dash",
+        "/osint/tech/status",
+        "/osint/tech/metrics"
+      ],
+      "los_surface": "dashboard+gateway observation",
+      "law": "LAWFUL_OSINT_ONLY \u2014 tech metrics from estate registers and public sources"
+    },
+    {
+      "id": "ecxi-osint-bugbounty-ledgers",
+      "class_name": "EcxiOsintBugbountyLedgers",
+      "module": "bugbounty_ledgers",
+      "pkg": "ai.ecxi.osint_bugbounty_ledgers",
+      "role": "bugbounty_ledger",
+      "routes": [
+        "/osint/bugbounty/ledgers",
+        "/osint/bugbounty/status",
+        "/osint/bugbounty/entries"
+      ],
+      "los_surface": "activevuln+shop observation",
+      "law": "LAWFUL_OSINT_ONLY \u2014 authorized bug-bounty program ledgers; no unauthorized exploit ops"
+    }
+  ],
+  "oe": "ECXIOSX-LOS",
+  "mo": "THIRE-CONTROLLER-360",
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

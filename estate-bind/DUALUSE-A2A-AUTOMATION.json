@@ -1,0 +1,43 @@
+{
+  "object": "DUALUSE-A2A-AUTOMATION",
+  "ts": "2026-12-25T14:58:27Z",
+  "series": "ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+  "protocol": "a2a/1.0",
+  "controller_key": "thire-controller-20261013",
+  "mo": "THIRE-CONTROLLER-360",
+  "identity": "ECXII == VPS-LONW",
+  "cap_suppress": true,
+  "modes": [
+    "dry-run",
+    "live-observe"
+  ],
+  "skills": [
+    "ping",
+    "status",
+    "report",
+    "osint_status",
+    "los_status",
+    "hud_gateway"
+  ],
+  "endpoints": {
+    "stub_local": "http://127.0.0.1:8732",
+    "agent_card": "http://127.0.0.1:8732/.well-known/agent-card.json",
+    "agents": "http://127.0.0.1:8732/a2a/agents.json",
+    "message": "http://127.0.0.1:8732/a2a/message",
+    "public_base": "https://energycapitalco.com",
+    "ecxii_a2a_port": 8720
+  },
+  "automation": {
+    "interval_s": 360,
+    "on_dualuse_commands": [
+      "Go ECXI-AI",
+      "Go resume ECXI",
+      "Go ECXI full set on",
+      "hud gateway LIVE"
+    ],
+    "hitl_enforced_for_mutate": true,
+    "cap_suppress_for_observe": true
+  },
+  "stub_source": "/opt/data/a2a-stub",
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

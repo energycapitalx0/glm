@@ -1,0 +1,35 @@
+{
+  "object": "THIRE-CONTROLLER-360-INTEGRATION",
+  "ts": "2026-12-25T14:58:27Z",
+  "series": "ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+  "mo": "THIRE-CONTROLLER-360",
+  "identity": "ECXII == VPS-LONW",
+  "full_set": {
+    "agents": 300,
+    "vtes": 60,
+    "total": 360,
+    "period_s": 360
+  },
+  "ecxii": {
+    "equals_vps_lonw": true,
+    "hostname_of_record": "WIN-0F296BCOF0E",
+    "wg_ip": "10.0.3.2",
+    "portal_port": 8710,
+    "a2a_port": 8720,
+    "key_name": "thire-controller-20261013"
+  },
+  "bindings": {
+    "cap_suppress": true,
+    "dualuse_a2a": true,
+    "osint_classes": [
+      "ecxi-osint-intel-intake",
+      "ecxi-osint-tech-dash",
+      "ecxi-osint-bugbounty-ledgers"
+    ],
+    "los_oe": "ECXIOSX-LOS",
+    "hud_gateway_code": "LIVE"
+  },
+  "draft_only": true,
+  "live_runtime_ecxii": false,
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}
